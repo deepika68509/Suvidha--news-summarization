@@ -1,0 +1,52 @@
+# Flan-T5 Large Configuration
+# Instruction-tuned T5 for summarization
+
+model:
+  name: "google/flan-t5-large"
+  type: "flan-t5"
+  
+input:
+  max_input_length: 512
+  max_target_length: 128
+  doc_delimiter: "[DOC_{i}]"
+  include_titles: true
+  instruction_mode: true
+  prompt_style: "default"
+
+training:
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 5.0e-5
+  num_epochs: 5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  fp16: true
+  gradient_checkpointing: true
+
+evaluation:
+  eval_strategy: "epoch"
+  save_strategy: "epoch"
+  metric_for_best_model: "rouge_l"
+  greater_is_better: true
+
+output:
+  output_dir: "results/flan-t5-large"
+  logging_steps: 50
+  save_total_limit: 2
+
+# Command:
+# python train_long_context.py \
+#     --model_name google/flan-t5-large \
+#     --train_file data/raw/newssumm/train.json \
+#     --val_file data/raw/newssumm/validation.json \
+#     --output_dir results/flan-t5-large \
+#     --max_input_length 512 \
+#     --max_target_length 128 \
+#     --batch_size 2 \
+#     --gradient_accumulation_steps 4 \
+#     --num_epochs 5 \
+#     --instruction_mode \
+#     --prompt_style default \
+#     --gradient_checkpointing \
+#     --fp16

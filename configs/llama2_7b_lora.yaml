@@ -1,0 +1,59 @@
+# LLaMA-2 7B LoRA Configuration
+# Decoder-only LLM with LoRA fine-tuning
+
+model:
+  name: "meta-llama/Llama-2-7b-hf"
+  type: "llama"
+  quantization: "4bit"
+  
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+input:
+  max_length: 2048
+  prompt_style: "default"
+  chat_template: "llama"
+
+training:
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  num_epochs: 3
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+evaluation:
+  rouge_eval_samples: 100
+
+output:
+  output_dir: "results/llama2-7b-lora"
+  logging_steps: 10
+
+# GPU Requirements: 16GB+ VRAM (with 4-bit quantization)
+# Note: Requires Meta license acceptance on HuggingFace
+
+# Command:
+# python train_llm_lora.py \
+#     --base_model meta-llama/Llama-2-7b-hf \
+#     --train_file data/raw/newssumm/train.json \
+#     --val_file data/raw/newssumm/validation.json \
+#     --output_dir results/llama2-7b-lora \
+#     --quantization 4bit \
+#     --lora_rank 16 \
+#     --lora_alpha 32 \
+#     --max_length 2048 \
+#     --batch_size 2 \
+#     --gradient_accumulation_steps 8 \
+#     --num_epochs 3 \
+#     --chat_template llama

@@ -1,0 +1,32 @@
+{
+  "total_clusters": 5490,
+  "total_documents": 348720,
+  "docs_per_cluster": {
+    "mean": 63.52,
+    "std": 1253.36,
+    "min": 1,
+    "max": 48789,
+    "median": 5.0
+  },
+  "tokens_per_document": {
+    "mean": 439.83,
+    "std": 370.63,
+    "min": 1,
+    "max": 7846,
+    "median": 350.0
+  },
+  "tokens_per_cluster": {
+    "mean": 27937.5,
+    "std": 554811.12,
+    "min": 1,
+    "max": 23118767,
+    "median": 2100.0
+  },
+  "summary_tokens": {
+    "mean": 126.92,
+    "std": 57.43,
+    "min": 1,
+    "max": 783,
+    "median": 120.0
+  }
+}
